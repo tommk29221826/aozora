@@ -79,6 +79,7 @@ footer{color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-
 .hd,.no{position:absolute;font:13px/1 var(--gothic);opacity:.6;white-space:nowrap;pointer-events:none}
 .ui{position:absolute;left:0;right:0;background:var(--sky);color:#fff;display:flex;align-items:center;gap:4px;z-index:3;transition:transform .2s;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 #ub{top:0;padding-top:env(safe-area-inset-top)}#ub button{padding:0 14px;font-weight:600;white-space:nowrap}#ub div{flex:1;text-align:center;font:600 17px var(--mincho);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){#ub div{visibility:hidden}}
 #lb{bottom:0;padding-bottom:env(safe-area-inset-bottom);min-height:56px;gap:14px}#lb input{flex:1;direction:rtl;height:44px;accent-color:#fff}#lb span{font-size:14px;min-width:3em;text-align:center}
 #rd:not(.off) .hd,#rd:not(.off) .no{visibility:hidden}
 .off #ub{transform:translateY(-101%);visibility:hidden}.off #lb{transform:translateY(101%);visibility:hidden}
