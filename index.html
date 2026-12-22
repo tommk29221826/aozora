@@ -83,7 +83,7 @@ footer{color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-
 #rd:not(.off) .hd,#rd:not(.off) .no{visibility:hidden}
 .off #ub{transform:translateY(-101%);visibility:hidden}.off #lb{transform:translateY(101%);visibility:hidden}
 #pn{position:absolute;z-index:4;right:max(12px,env(safe-area-inset-right));top:calc(56px + env(safe-area-inset-top));width:min(380px,calc(100vw - 24px));max-height:calc(100% - 150px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 18px;box-shadow:0 8px 30px #0005}
-#pn h4{margin:0 0 8px;font:600 18px var(--mincho)}#pn .it1{display:block;width:100%;text-align:start;border-top:1px solid var(--line);padding:9px 0;font-size:16px}
+#pn h4{margin:0 0 8px;font:600 18px var(--mincho)}#pn .home{width:100%;margin-top:12px;border-radius:8px;background:var(--sky);color:#fff;font-weight:600}#pn .it1{display:block;width:100%;text-align:start;border-top:1px solid var(--line);padding:9px 0;font-size:16px}
 #pn .it1 small{color:var(--sub);display:block}#pn .mk{display:flex}#pn .mk .it1{flex:1}#pn .mk .del{color:var(--red);padding:0 10px;border-top:1px solid var(--line)}
 .set{display:flex;align-items:center;gap:8px;padding:7px 0}.set>span{width:5.2em;font-size:15px;color:var(--sub)}.seg{display:flex;flex:1;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{flex:1;padding:0 4px;font-size:15px}.seg button+button{border-inline-start:1px solid var(--line)}.seg [aria-pressed=true]{background:var(--sky);color:#fff}
 .rib{position:absolute;top:0;width:20px;height:46px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);pointer-events:none;z-index:2}
@@ -18377,7 +18377,7 @@ function show(p,keep){pgn=Math.max(0,Math.min(p,pages-1));if(sp>1)pgn-=pgn%2;con
  const rem=(d.secs[d.secs.length-1].at-d.secs[sx].at-pos)/spd();$('no').textContent=`${pgn+1}${sp>1&&pgn+1<pages?'–'+(pgn+2):''} / ${pages}${rem>.5?'　残り'+mt(rem):''}`;$('pc').textContent=Math.round(pr*100)+'%';$('sl').value=pr*1000;$('rib').hidden=!mark()}
 const hcol=t=>{const e=fl().querySelector(`[data-h="${d2(t)}"]`);return e?Math.floor((e.getBoundingClientRect().top-fl().getBoundingClientRect().top+4)/(G.h+GAP)):0},d2=t=>doc.toc.indexOf(t);
 function go(s,o){sx=Math.max(0,Math.min(s,doc.secs.length-1));render();pos=o;show(o===Infinity?pages-1:colAt(o),o!==Infinity)}
-function turn(d){if(!doc)return;$('pn').hidden=true;ui(false);const n=pgn+d*sp;if(n>=0&&n<pages)return show(n);if(d>0&&sx<doc.secs.length-1)go(sx+1,0);else if(d<0&&sx>0)go(sx-1,Infinity);else if(d>0)panel('e',()=>`<h4>読み終えました</h4><p style="margin:0 0 10px">まだ時間があれば、もう一編どうぞ。</p><div class="seg">${tb()}</div>`)}
+function turn(d){if(!doc)return;$('pn').hidden=true;ui(false);const n=pgn+d*sp;if(n>=0&&n<pages)return show(n);if(d>0&&sx<doc.secs.length-1)go(sx+1,0);else if(d<0&&sx>0)go(sx-1,Infinity);else if(d>0){ui(true);panel('e',()=>`<h4>読み終えました</h4><p style="margin:0 0 10px">まだ時間があれば、もう一編どうぞ。</p><div class="seg">${tb()}</div><button class="home" data-home="1">本棚にもどる</button>`)}}
 const isOff=()=>$('rd').classList.contains('off');
 function ui(v){$('rd').classList.toggle('off',!v);if(!v)$('pn').hidden=true}
 function close(){tok++;$('rd').hidden=true;$('home').hidden=false;$('pn').hidden=true;mode?list(mode):home()}
@@ -18405,7 +18405,7 @@ $('bk').onclick=()=>doc&&panel('b',bkp);
 const OP=[['fs','文字',[[17,'小'],[20,'中'],[23,'大'],[27,'特大'],[32,'最大']]],['lh','行間',[[1.7,'せまい'],[1.9,'ふつう'],[2.2,'広い']]],['mg','余白',[[0,'せまい'],[1,'ふつう'],[2,'広い']]],['paper','紙',[['white','白'],['kinari','生成り'],['sky','空'],['night','夜']]],['font','書体',[['m','明朝'],['g','ゴシック']]],['ruby','ルビ',[[1,'あり'],[0,'なし']]],['spread','横向き',[[1,'見開き'],[0,'1ページ']]],['sp','読む速さ',[[350,'ゆっくり'],[500,'ふつう'],[750,'はやい']]]];
 const setp=()=>'<h4>表示</h4>'+OP.map(([k,n,o],i)=>`<div class="set"><span>${n}</span><div class="seg">${o.map(([v,l],j)=>`<button data-s="${i},${j}" aria-pressed="${S.set[k]===v}">${l}</button>`).join('')}</div></div>`).join('');
 $('st').onclick=()=>panel('s',setp);
-$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=$('pn');
+$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=$('pn');if(d.home)return close();
  if(d.s){const [i,j]=d.s.split(',');S.set[OP[i][0]]=OP[i][2][j][0];save();dress();if(doc)go(sx,pos);p.innerHTML=setp()}
  else if(d.t){const t=doc.toc[d.t];p.hidden=true;go(t?t.s:0,0);if(t)show(hcol(t));ui(false)}
  else if(d.m){const m=marks()[d.m];p.hidden=true;go(m.s,m.o);ui(false)}
