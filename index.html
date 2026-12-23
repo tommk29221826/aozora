@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>青空書見台</title>
-<meta name="claude:search" content="青空文庫の作品をiPadで読むための縦書きリーダー。空き時間を5分から60分で選ぶと、その時間で読み切れる一編を偶然の出会いとして差し出す。作家の背表紙や検索からも選べ、文庫本のような縦書きの見開きページをタップやスワイプでめくる。しおり、目次、文字サイズ、紙の色の設定があり、読みかけの場所を覚える。青空色の本棚の見た目。電子書籍ビューア、読書アプリ。">
+<meta name="claude:search" content="青空文庫の作品をiPadで読むための縦書きリーダー。空き時間を5分から60分で選ぶと、その時間で読み切れる一編を偶然の出会いとして差し出す。おまかせボタンなら、短い一編がすぐ開く。作家の棚は半分が日替わり。作家の背表紙や検索からも選べ、文庫本のような縦書きの見開きページをタップやスワイプでめくる。しおり、目次、文字サイズ、紙の色の設定があり、読みかけの場所を覚える。青空色の本棚の見た目。電子書籍ビューア、読書アプリ。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="青空書見台"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -27,6 +27,7 @@ h1{font:600 38px/1.1 var(--mincho);margin:0;flex:1 0 auto}
 #q{flex:1 1 280px;height:48px;border:0;border-radius:6px;background:#fff;color:#13212e;padding:0 16px;font-size:17px;-webkit-appearance:none}
 .tm{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}.tm p{margin:0;font:600 26px/1.2 var(--mincho)}
 #tms{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 420px}#tms button{flex:1 0 74px;min-height:64px;border-radius:8px;background:#fff;color:#13212e;font:600 30px/1 var(--mincho)}#tms small{font:15px var(--gothic);margin-inline-start:2px}
+#tms #om{flex:1.5 0 116px;background:#f2c14e;font-size:21px}
 #shelf{display:flex;align-items:flex-end;gap:3px;margin-top:26px;overflow-x:auto;padding:0 2px;border-bottom:10px solid #0d3a5c;scrollbar-width:none}
 #shelf button{flex:1 0 46px;max-width:64px;padding:16px 0;font:600 18px/1 var(--mincho);letter-spacing:.1em;display:flex;justify-content:center;align-items:flex-start;border-radius:2px 2px 0 0;color:#13212e;border-inline-start:0;box-shadow:inset 0 -14px 0 #0002}
 #shelf span{writing-mode:vertical-rl}
@@ -103,7 +104,7 @@ footer{color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-
 .w{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 header{padding-top:max(16px,env(safe-area-inset-top))}h1{font-size:min(34px,9.5vw)}.top{gap:12px}.tm{margin-top:16px;gap:8px}.tm p{font-size:min(24px,7.5vw)}
 #tms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:min(8px,1.8vw);flex-basis:100%}#tms button{min-height:min(60px,17vw);font-size:min(25px,7.4vw);padding:0}#tms small{font-size:min(14px,4.4vw);margin:0}
-#db{flex-wrap:nowrap}#db button{flex:1;padding:0 4px;white-space:nowrap}#pn{padding:14px}#pn .set>span{width:auto;flex:0 0 4.4em;font-size:13px}#pn .seg button{font-size:13px;padding:0;white-space:nowrap}#shelf{margin-top:18px}h2{font-size:min(23px,8vw)}main{padding-top:20px}}
+#tms #om{grid-column:1/-1;min-height:min(50px,14vw);font-size:min(20px,7vw)}#db{flex-wrap:nowrap}#db button{flex:1;padding:0 4px;white-space:nowrap}#pn{padding:14px}#pn .set>span{width:auto;flex:0 0 4.4em;font-size:13px}#pn .seg button{font-size:13px;padding:0;white-space:nowrap}#shelf{margin-top:18px}h2{font-size:min(23px,8vw)}main{padding-top:20px}}
 @media(max-width:300px){
 #q{height:40px;padding:0 10px}#shelf{zoom:.7}.row b{font-size:16px}.row b small,.row span,.row i,footer{font-size:12px}.bar{font-size:13px}
 #dr{padding-left:16px;padding-right:16px}#dx{font-size:17px;min-height:200px}#di{padding:10px 0}#di b{font-size:20px}#di span{font-size:12px}#db{gap:8px;flex-wrap:nowrap}#db button{flex:1;min-height:44px;padding:0 2px;font-size:14px;white-space:nowrap}
@@ -18247,10 +18248,18 @@ const save=()=>{try{localStorage.setItem('aozora-shokendai',JSON.stringify(S))}c
 /* ---------- 本棚 ---------- */
 const row=b=>{const r=S.b[b.key];return `<button class="row" data-k="${esc(b.key)}"><b>${esc(b.t)}${b.sub?`<small>${esc(b.sub)}</small>`:''}</b><span>${esc(b.a)}${b.tr?'（'+esc(b.tr)+' 訳）':''}${b.old?'・旧字旧仮名':''}</span><i>${r?`<em>${Math.round(r.p*100)}%</em><br>`:''}${mins(b)}</i></button>`};
 const COL=['#f4f8fb','#9fd0ef','#ffffff','#5fb0e2','#d9ebf6','#f2c14e','#c3e2f5'];
-const av=SHELF.map(n=>Object.values(auth).find(a=>a.n===n)).filter(Boolean);
-$('shelf').innerHTML=av.map((a,i)=>`<button data-a="${a.id}" style="background:${COL[(i*5+(i>>2))%7]};height:${178+(i*37%5)*13}px"><span>${esc(a.n)}</span></button>`).join('');
+/* 小説・童話・随筆の書き手だけを候補と日替わりの棚に使う。増減はこの一覧を書き換える */
+const FAV=new Set('夏目漱石 芥川龍之介 太宰治 宮沢賢治 森鴎外 江戸川乱歩 坂口安吾 梶井基次郎 中島敦 泉鏡花 新美南吉 夢野久作 寺田寅彦 吉川英治 山本周五郎 岡本綺堂 小川未明 島崎藤村 堀辰雄 永井荷風 野村胡堂 有島武郎 谷崎潤一郎 菊池寛 織田作之助 横光利一 室生犀星 林芙美子 小酒井不木 佐々木味津三 国枝史郎 久生十蘭 海野十三 牧野信一 豊島与志雄 原民喜 田中貢太郎 中谷宇吉郎 岡本かの子 佐藤春夫 薄田泣菫 国木田独歩 田山花袋 徳田秋声 志賀直哉 葛西善蔵 嘉村礒多 川端康成 火野葦平 梅崎春生 田中英光 久保田万太郎 長谷川時雨 上村松園 鈴木三重吉 浜田広介 楠山正雄 巌谷小波 村山籌子 竹久夢二 槇本楠郎 甲賀三郎 大阪圭吉 浜尾四郎 小栗虫太郎 蘭郁二郎 橘外男 林不忘 直木三十五 三遊亭円朝 平山蘆江 十一谷義三郎 水野仙子 素木しづ 有島生馬 正宗白鳥 近松秋江 小山内薫 水上滝太郎 水上瀧太郎 宇野浩二 島木健作 北条民雄 石川啄木 若山牧水 正岡子規 北原白秋 萩原朔太郎 吉行エイスケ 渡辺温 西尾正 山中貞雄 古川緑波 北大路魯山人 佐藤垢石 木下杢太郎 柳田国男 折口信夫 片山広子 森田たま 高村光太郎 魯迅 壺井栄 森茉莉 和辻哲郎 戸川秋骨 内田魯庵 徳冨蘆花 伊藤左千夫 長塚節 加能作次郎 相馬泰三 相馬御風 新田潤 武田麟太郎 金史良 下村千秋 下村湖人 木内高音 平塚武二 渡辺茂 辻潤 山之口貘 佐左木俊郎 黒島伝治 黒島傳治 葉山嘉樹 小林多喜二 矢田津世子 神西清 尾崎放哉 種田山頭火 小熊秀雄 小泉八雲 アンデルセン ハンス・クリスチャン・アンデルセン チェーホフ アントン・チェーホフ ポー エドガー・アラン・ポー オー・ヘンリー モーパッサン ギ・ド・モーパッサン グリム オスカー・ワイルド アーサー・コナン・ドイル フランツ・カフカ 蒲松齢 干宝'.split(' '));
+/* 棚: 半分は定番(CORE)、半分は日替わり。日付を種にするので、同じ日は何度開いても同じ並び */
+const CORE=SHELF.slice(0,14),day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const bare=n=>n.replace(/[　 ]+[A-Za-zÀ-ɏ].*$/,'');let shelfDay=0;
+function shelf(){if(shelfDay===day())return;let x=shelfDay=day();const rnd=()=>{x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const all=Object.values(auth),core=CORE.map(n=>all.find(a=>a.n===n)).filter(Boolean);
+ const rest=all.filter(a=>FAV.has(bare(a.n))&&!core.includes(a)&&a.c>=3&&bare(a.n).length<=9).map(a=>[rnd(),a]).sort((a,b)=>a[0]-b[0]).slice(0,14).map(v=>v[1]);
+ const av=[];for(let i=0;i<14;i++){if(core[i])av.push(core[i]);if(rest[i])av.push(rest[i])}
+ $('shelf').innerHTML=av.map((a,i)=>`<button data-a="${a.id}" style="background:${COL[(i*5+(i>>2))%7]};height:${178+(i*37%5)*13}px"><span>${esc(bare(a.n))}</span></button>`).join('');$('shelf').scrollLeft=0}
 let cur=[],shown=0;
-function home(){
+function home(){shelf();
  const rs=Object.keys(S.b).filter(k=>byKey[k]).sort((a,b)=>S.b[b].at-S.b[a].at).slice(0,6);
  $('cont').hidden=!rs.length;$('contl').innerHTML=rs.map(k=>row(byKey[k])).join('');
  $('picks').innerHTML=PK.map(([h,ks])=>{const l=ks.filter(k=>byKey[k]);return l.length?`<section><h2>${h}</h2><div class="two">${l.map(k=>row(byKey[k])).join('')}</div></section>`:''}).join('');
@@ -18276,8 +18285,6 @@ addEventListener('claude:export',e=>{if(!$('res').hidden)e.detail.setRows('#list
    作家を先に選んでから作品を選ぶ。作品数の多い作家(1000作超)ばかり出るのを防ぐため、作家の重みは作品数の平方根 */
 const TM=[5,10,15,30,60],tb=()=>TM.map(m=>`<button data-min="${m}">${m}<small>分</small></button>`).join('');
 const SKIP=/書簡|手紙|宛|年譜|目次|序文|^序$|はしがき|あとがき|後記|後書|跋|凡例|広告|索引|日記|選評|書評|アンケート|編輯|編集|解説|解題|回答|語彙|辞典|[について]*(?:論|批判|批評|時評|感想)$|特殊部落|推薦|書目|講演|談話/,PART=/[0-9０-９]|第.+[巻回章篇編話]|[（(].*[一二三四五六七八九十上中下続].*[）)]|[上中下]巻|^続/;
-/* 小説・童話・随筆の書き手だけを候補にする。増減はこの一覧を書き換える */
-const FAV=new Set('夏目漱石 芥川龍之介 太宰治 宮沢賢治 森鴎外 江戸川乱歩 坂口安吾 梶井基次郎 中島敦 泉鏡花 新美南吉 夢野久作 寺田寅彦 吉川英治 山本周五郎 岡本綺堂 小川未明 島崎藤村 堀辰雄 永井荷風 野村胡堂 有島武郎 谷崎潤一郎 菊池寛 織田作之助 横光利一 室生犀星 林芙美子 小酒井不木 佐々木味津三 国枝史郎 久生十蘭 海野十三 牧野信一 豊島与志雄 原民喜 田中貢太郎 中谷宇吉郎 岡本かの子 佐藤春夫 薄田泣菫 国木田独歩 田山花袋 徳田秋声 志賀直哉 葛西善蔵 嘉村礒多 川端康成 火野葦平 梅崎春生 田中英光 久保田万太郎 長谷川時雨 上村松園 鈴木三重吉 浜田広介 楠山正雄 巌谷小波 村山籌子 竹久夢二 槇本楠郎 甲賀三郎 大阪圭吉 浜尾四郎 小栗虫太郎 蘭郁二郎 橘外男 林不忘 直木三十五 三遊亭円朝 平山蘆江 十一谷義三郎 水野仙子 素木しづ 有島生馬 正宗白鳥 近松秋江 小山内薫 水上滝太郎 水上瀧太郎 宇野浩二 島木健作 北条民雄 石川啄木 若山牧水 正岡子規 北原白秋 萩原朔太郎 吉行エイスケ 渡辺温 西尾正 山中貞雄 古川緑波 北大路魯山人 佐藤垢石 木下杢太郎 柳田国男 折口信夫 片山広子 森田たま 高村光太郎 魯迅 壺井栄 森茉莉 和辻哲郎 戸川秋骨 内田魯庵 徳冨蘆花 伊藤左千夫 長塚節 加能作次郎 相馬泰三 相馬御風 新田潤 武田麟太郎 金史良 下村千秋 下村湖人 木内高音 平塚武二 渡辺茂 辻潤 山之口貘 佐左木俊郎 黒島伝治 黒島傳治 葉山嘉樹 小林多喜二 矢田津世子 神西清 尾崎放哉 種田山頭火 小熊秀雄 小泉八雲 アンデルセン ハンス・クリスチャン・アンデルセン チェーホフ アントン・チェーホフ ポー エドガー・アラン・ポー オー・ヘンリー モーパッサン ギ・ド・モーパッサン グリム オスカー・ワイルド アーサー・コナン・ドイル フランツ・カフカ 蒲松齢 干宝'.split(' '));
 const POOL=books.filter(b=>FAV.has(b.a.replace(/[　 ]+[A-Za-zÀ-ɏ].*$/,''))&&!b.old&&!SKIP.test(b.t+b.sub)&&!PART.test(b.sub)&&!/第.+[巻回]/.test(b.t));
 let dm=15,db=null,dk=0;
 function pick(m){const t=b=>b.k*1000/spd(),fresh=b=>!S.b[b.key]&&!S.seen.includes(b.key);
@@ -18289,7 +18296,10 @@ async function draw(m){const my=++dk;dm=m;db=pick(m);const b=db;$('dr').hidden=f
   const x=document.createElement('div');x.innerHTML=d.secs[0].h;let n=0,go=false;$('dx').replaceChildren(...[...x.children].filter(p=>{if(p.matches('.ttl,.au,h3'))return false;const l=p.textContent.trim().length;if(l>=25)go=true;if(!go||!l||n>300)return false;n+=l;p.removeAttribute('style');return true}));
   $('di').innerHTML=`<b>${esc(b.t)}</b><span>${esc(b.a)}${b.tr?'（'+esc(b.tr)+' 訳）':''}・${mins(b)}</span>`;$('dg').disabled=false;S.seen=[...S.seen.filter(k=>k!==b.key),b.key].slice(-400);save()}
  catch(e){if(my===dk)$('di').innerHTML='<span>本文を読み込めませんでした。通信状態を確かめて「別の一編」を押してください。</span>'}}
-$('tms').innerHTML=tb();
+$('tms').innerHTML=tb()+'<button id="om">おまかせ</button>';
+/* おまかせ: 15分以内の一編を、書き出しを見せずにいきなり開く */
+$('om').onclick=()=>{const b=pick([5,10,15][Math.floor(Math.random()*3)]);S.seen=[...S.seen.filter(k=>k!==b.key),b.key].slice(-400);save();open(b)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)shelf()});
 addEventListener('click',e=>{const b=e.target.closest?.('[data-min]');if(b){if(!$('rd').hidden)close();draw(+b.dataset.min)}});
 $('dn').onclick=()=>draw(dm);$('dg').onclick=()=>{$('dr').hidden=true;open(db)};$('dc').onclick=()=>{dk++;$('dr').hidden=true;$('home').hidden=false;home()};
 
